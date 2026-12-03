@@ -2,37 +2,36 @@ package object;
 
 import java.util.*;
 
-class Student implements Comparable<Student> {
+public class ComparableDemo {
 
-    int roll;
-    String name;
-    double marks;
+    // Defined as static nested class to avoid conflicting with Student.java in the same package
+    static class Student implements Comparable<Student> {
 
-    Student(int roll, String name, double marks) {
-        this.roll = roll;
-        this.name = name;
-        this.marks = marks;
-    }
+        int roll;
+        String name;
+        double marks;
 
-    @Override
-    public int compareTo(Student obj) {
-        if (this.roll > obj.roll) {
-            return 1;
-        } 
-        else if (this.roll < obj.roll) {
-            return -1;
-        } 
-        else {
-            return 0;
+        Student(int roll, String name, double marks) {
+            this.roll = roll;
+            this.name = name;
+            this.marks = marks;
+        }
+
+        @Override
+        public int compareTo(Student obj) {
+            if (this.roll > obj.roll) {
+                return 1;
+            } else if (this.roll < obj.roll) {
+                return -1;
+            } else {
+                return 0;
+            }
+        }
+
+        void display() {
+            System.out.println(roll + " " + name + " " + marks);
         }
     }
-
-    void display() {
-        System.out.println(roll + " " + name + " " + marks);
-    }
-}
-
-public class ComparableDemo {
 
     public static void main(String[] args) {
 
